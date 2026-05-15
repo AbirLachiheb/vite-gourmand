@@ -41,4 +41,51 @@ class Menu
 
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function recupererMenuParId($id)
+    {
+        $sql = "SELECT * FROM " . $this->table . "
+                WHERE id = :id";
+
+        $requete = $this->connexion->prepare($sql);
+
+        $requete->execute([
+            ':id' => $id
+        ]);
+
+        return $requete->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function modifier($id, $titre, $description, $prix, $nombre_personnes_minimum)
+    {
+        $sql = "UPDATE " . $this->table . "
+                SET
+                    titre = :titre,
+                    description = :description,
+                    prix = :prix,
+                    nombre_personnes_minimum = :nombre_personnes_minimum
+                WHERE id = :id";
+
+        $requete = $this->connexion->prepare($sql);
+
+        return $requete->execute([
+            ':id' => $id,
+            ':titre' => $titre,
+            ':description' => $description,
+            ':prix' => $prix,
+            ':nombre_personnes_minimum' => $nombre_personnes_minimum
+        ]);
+    }
+
+    public function supprimer($id)
+    {
+        $sql = "DELETE FROM " . $this->table . "
+                WHERE id = :id";
+
+        $requete = $this->connexion->prepare($sql);
+
+        return $requete->execute([
+            ':id' => $id
+        ]);
+    }
 }

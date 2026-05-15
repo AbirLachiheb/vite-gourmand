@@ -77,6 +77,27 @@ switch ($uri) {
 
         break;
 
+    case '/vite-gourmand/public/menus/modification':
+
+        $controller = new MenuController();
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            $controller->modifier();
+
+        } else {
+
+            $controller->afficherModification();
+        }
+
+        break;
+
+    case '/vite-gourmand/public/menus/suppression':
+
+        $controller = new MenuController();
+        $controller->supprimer();
+        break;
+
     default:
 
         echo "404 - Page introuvable";

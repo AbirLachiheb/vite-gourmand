@@ -40,4 +40,45 @@ class MenuController
 
         require '../app/views/menus/index.php';
     }
+
+    public function afficherModification()
+    {
+        $menuModel = new Menu();
+
+        $menu = $menuModel->recupererMenuParId($_GET['id']);
+
+        require '../app/views/menus/modification.php';
+    }
+
+    public function modifier()
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            $menu = new Menu();
+
+            $menu->modifier(
+                $_POST['id'],
+                htmlspecialchars($_POST['titre']),
+                htmlspecialchars($_POST['description']),
+                htmlspecialchars($_POST['prix']),
+                htmlspecialchars($_POST['nombre_personnes_minimum'])
+            );
+
+            header('Location: /vite-gourmand/public/menus');
+            exit;
+        }
+    }
+
+    public function supprimer()
+    {
+        if (isset($_GET['id'])) {
+
+            $menu = new Menu();
+
+            $menu->supprimer($_GET['id']);
+
+            header('Location: /vite-gourmand/public/menus');
+            exit;
+        }
+    }
 }
