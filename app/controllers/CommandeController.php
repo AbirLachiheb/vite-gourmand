@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../models/Commande.php';
 require_once __DIR__ . '/../models/Menu.php';
 require_once __DIR__ . '/../middleware/AuthMiddleware.php';
+require_once __DIR__ . '/../middleware/AdminMiddleware.php';
 
 class CommandeController
 {
@@ -37,14 +38,10 @@ class CommandeController
 
             $prix_total = $menu['prix'] * $nombre_personnes;
 
-            // Réduction 10%
-
             if ($nombre_personnes >= 10) {
 
                 $prix_total = $prix_total - ($prix_total * 0.10);
             }
-
-            // Livraison
 
             $ville_livraison = htmlspecialchars($_POST['ville_livraison']);
 
@@ -82,5 +79,34 @@ class CommandeController
         );
 
         require '../app/views/commandes/index.php';
+    }
+
+    public function adminCommandes()
+    {
+        AdminMiddleware::verifier();
+
+        $commande = new Commande();
+
+        $commandes = $commande->recupererToutesLesCommandes();
+
+        require '../app/views/commandes/admin.php';
+    }
+
+    public function modifierStatut()
+    {
+        AdminMiddleware::verifier();
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            $commande = new Commande();
+
+            $commande->modifierStatut(
+                $_POST['commande_id'],
+                $_POST['statut_id']
+            );
+
+            header('Location: /vite-gourmand/public/admin-commandes');
+            exit;
+        }
     }
 }

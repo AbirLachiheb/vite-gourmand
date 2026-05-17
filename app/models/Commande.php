@@ -49,11 +49,20 @@ class Commande
 
     public function recupererCommandesUtilisateur($utilisateur_id)
     {
-        $sql = "SELECT commandes.*, menus.titre
+        $sql = "SELECT
+                    commandes.*,
+                    menus.titre,
+                    statuts_commandes.nom AS statut
                 FROM commandes
+
                 INNER JOIN menus
                 ON commandes.menu_id = menus.id
+
+                INNER JOIN statuts_commandes
+                ON commandes.statut_id = statuts_commandes.id
+
                 WHERE utilisateur_id = :utilisateur_id
+
                 ORDER BY date_creation DESC";
 
         $requete = $this->connexion->prepare($sql);
@@ -63,5 +72,47 @@ class Commande
         ]);
 
         return $requete->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function recupererToutesLesCommandes()
+    {
+        $sql = "SELECT
+                    commandes.*,
+                    menus.titre,
+                    utilisateurs.prenom,
+                    utilisateurs.nom,
+                    statuts_commandes.nom AS statut
+                FROM commandes
+
+                INNER JOIN menus
+                ON commandes.menu_id = menus.id
+
+                INNER JOIN utilisateurs
+                ON commandes.utilisateur_id = utilisateurs.id
+
+                INNER JOIN statuts_commandes
+                ON commandes.statut_id = statuts_commandes.id
+
+                ORDER BY date_creation DESC";
+
+        $requete = $this->connexion->prepare($sql);
+
+        $requete->execute();
+
+        return $requete->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function modifierStatut($commande_id, $statut_id)
+    {
+        $sql = "UPDATE commandes
+                SET statut_id = :statut_id
+                WHERE id = :id";
+
+        $requete = $this->connexion->prepare($sql);
+
+        return $requete->execute([
+            ':id' => $commande_id,
+            ':statut_id' => $statut_id
+        ]);
     }
 }

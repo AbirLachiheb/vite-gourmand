@@ -119,7 +119,18 @@ switch ($uri) {
         $controller = new CommandeController();
         $controller->mesCommandes();
         break;
+case '/vite-gourmand/public/admin-commandes':
 
+    $controller = new CommandeController();
+    $controller->adminCommandes();
+    break;
+
+case '/vite-gourmand/public/modifier-statut':
+
+    $controller = new CommandeController();
+    $controller->modifierStatut();
+    break;
+    
     default:
 
         echo "404 - Page introuvable";

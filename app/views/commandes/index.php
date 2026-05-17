@@ -14,6 +14,11 @@
         <?= $commande['prix_total']; ?> €
     </p>
 
+    <p>
+        Statut :
+        <?= $commande['statut']; ?>
+    </p>
+
     <hr>
 
 <?php endforeach; ?>
