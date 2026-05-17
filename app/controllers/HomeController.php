@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/../middleware/AuthMiddleware.php';
+
 class HomeController
 {
     public function index()
@@ -9,11 +11,7 @@ class HomeController
 
     public function dashboard()
     {
-        if (!isset($_SESSION['utilisateur'])) {
-
-            header('Location: /vite-gourmand/public/connexion');
-            exit;
-        }
+        AuthMiddleware::verifier();
 
         require '../app/views/dashboard.php';
     }

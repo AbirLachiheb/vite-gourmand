@@ -3,6 +3,7 @@
 require_once '../app/controllers/HomeController.php';
 require_once '../app/controllers/AuthController.php';
 require_once '../app/controllers/MenuController.php';
+require_once '../app/controllers/CommandeController.php';
 
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
@@ -96,6 +97,27 @@ switch ($uri) {
 
         $controller = new MenuController();
         $controller->supprimer();
+        break;
+
+    case '/vite-gourmand/public/commandes/creation':
+
+        $controller = new CommandeController();
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            $controller->creer();
+
+        } else {
+
+            $controller->afficherCreation();
+        }
+
+        break;
+
+    case '/vite-gourmand/public/mes-commandes':
+
+        $controller = new CommandeController();
+        $controller->mesCommandes();
         break;
 
     default:

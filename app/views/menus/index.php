@@ -22,6 +22,12 @@
         <?= $menu['nombre_personnes_minimum']; ?> personnes
     </p>
 
+    <a href="/vite-gourmand/public/commandes/creation?menu_id=<?= $menu['id']; ?>">
+        Commander
+    </a>
+
+    <br><br>
+
     <a href="/vite-gourmand/public/menus/modification?id=<?= $menu['id']; ?>">
         Modifier
     </a>
