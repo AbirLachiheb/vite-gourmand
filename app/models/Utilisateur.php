@@ -43,4 +43,17 @@ class Utilisateur
 
         return $requete->fetch(PDO::FETCH_ASSOC);
     }
+
+    public function compterUtilisateurs()
+    {
+        $sql = "SELECT COUNT(*) AS total
+                FROM " . $this->table;
+
+        $requete = $this->connexion->prepare($sql);
+
+        $requete->execute();
+
+        return $requete->fetch(PDO::FETCH_ASSOC)['total'];
+    }
 }
+?>

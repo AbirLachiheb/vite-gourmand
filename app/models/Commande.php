@@ -74,8 +74,11 @@ class Commande
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function recupererToutesLesCommandes()
-    {
+    public function recupererToutesLesCommandes(
+        $client = '',
+        $statut = ''
+    ) {
+
         $sql = "SELECT
                     commandes.*,
                     menus.titre,
@@ -93,11 +96,17 @@ class Commande
                 INNER JOIN statuts_commandes
                 ON commandes.statut_id = statuts_commandes.id
 
+                WHERE utilisateurs.prenom LIKE :client
+                AND statuts_commandes.nom LIKE :statut
+
                 ORDER BY date_creation DESC";
 
         $requete = $this->connexion->prepare($sql);
 
-        $requete->execute();
+        $requete->execute([
+            ':client' => '%' . $client . '%',
+            ':statut' => '%' . $statut . '%'
+        ]);
 
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -115,4 +124,17 @@ class Commande
             ':statut_id' => $statut_id
         ]);
     }
+
+    public function compterCommandes()
+    {
+        $sql = "SELECT COUNT(*) AS total
+                FROM " . $this->table;
+
+        $requete = $this->connexion->prepare($sql);
+
+        $requete->execute();
+
+        return $requete->fetch(PDO::FETCH_ASSOC)['total'];
+    }
 }
+?>

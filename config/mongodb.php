@@ -1,22 +1,17 @@
 <?php
 
-require_once '../vendor/autoload.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
 use MongoDB\Client;
 
-class MongoConnection
+class MongoDBConnection
 {
+    private $client;
+
     public function connect()
     {
-        try {
+        $this->client = new Client("mongodb://127.0.0.1:27017");
 
-            $client = new Client("mongodb://localhost:27017");
-
-            return $client;
-
-        } catch (Exception $e) {
-
-            die("Erreur MongoDB : " . $e->getMessage());
-        }
+        return $this->client;
     }
 }

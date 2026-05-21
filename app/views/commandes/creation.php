@@ -1,55 +1,139 @@
-<h1>Commander un menu</h1>
+<?php
+$title = 'Commander un menu';
 
-<h2><?= $menu['titre']; ?></h2>
+ob_start();
+?>
 
-<p><?= $menu['description']; ?></p>
+<h1 class="mb-5">
+    Commander un menu 🍽️
+</h1>
 
-<p>
-    Prix :
-    <?= $menu['prix']; ?> € / personne
-</p>
+<div class="row justify-content-center">
 
-<form method="POST" action="/vite-gourmand/public/commandes/creation">
+    <div class="col-md-8">
 
-    <input
-        type="hidden"
-        name="menu_id"
-        value="<?= $menu['id']; ?>"
-    >
+        <div class="card shadow-sm">
 
-    <label>Nombre de personnes :</label>
+            <div class="card-body">
 
-    <input
-        type="number"
-        name="nombre_personnes"
-        min="<?= $menu['nombre_personnes_minimum']; ?>"
-        required
-    >
+                <h2 class="mb-3">
+                    <?= htmlspecialchars($menu['titre']); ?>
+                </h2>
 
-    <br><br>
+                <p class="mb-4">
+                    <?= htmlspecialchars($menu['description']); ?>
+                </p>
 
-    <label>Ville de livraison :</label>
+                <div class="alert alert-info">
 
-    <input
-        type="text"
-        name="ville_livraison"
-        required
-    >
+                    <strong>
+                        Prix :
+                    </strong>
 
-    <br><br>
+                    <?= htmlspecialchars($menu['prix']); ?> €
+                    par personne
 
-    <button type="submit">
-        Commander
-    </button>
+                </div>
 
-</form>
+                <form
+                    method="POST"
+                    action="/vite-gourmand/public/commandes/creation"
+                >
 
-<hr>
+                    <input
+                        type="hidden"
+                        name="menu_id"
+                        value="<?= $menu['id']; ?>"
+                    >
 
-<p>
-    Livraison gratuite à Bordeaux
-</p>
+                    <div class="mb-3">
 
-<p>
-    Réduction de 10% à partir de 10 personnes
-</p>
+                        <label class="form-label">
+                            Nombre de personnes
+                        </label>
+
+                        <input
+                            type="number"
+                            name="nombre_personnes"
+                            class="form-control"
+                            min="<?= $menu['nombre_personnes_minimum']; ?>"
+                            required
+                        >
+
+                        <small class="text-muted">
+
+                            Minimum :
+                            <?= htmlspecialchars($menu['nombre_personnes_minimum']); ?>
+                            personnes
+
+                        </small>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Ville de livraison
+                        </label>
+
+                        <input
+                            type="text"
+                            name="ville_livraison"
+                            class="form-control"
+                            placeholder="Ex : Bordeaux"
+                            required
+                        >
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100"
+                    >
+
+                        Commander
+
+                    </button>
+
+                </form>
+
+                <hr class="my-4">
+
+                <div class="row text-center">
+
+                    <div class="col-md-6 mb-3">
+
+                        <div class="alert alert-success">
+
+                            🚚 Livraison gratuite à Bordeaux
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <div class="alert alert-warning">
+
+                            🎉 Réduction de 10%
+                            à partir de 10 personnes
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<?php
+$content = ob_get_clean();
+
+require_once '../app/views/layouts/layout.php';
+?>

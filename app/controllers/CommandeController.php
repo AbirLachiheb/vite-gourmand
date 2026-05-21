@@ -3,10 +3,24 @@
 require_once __DIR__ . '/../models/Commande.php';
 require_once __DIR__ . '/../models/Menu.php';
 require_once __DIR__ . '/../middleware/AuthMiddleware.php';
-require_once __DIR__ . '/../middleware/AdminMiddleware.php';
 
 class CommandeController
 {
+    private function verifierAccesEmployeOuAdmin()
+    {
+        AuthMiddleware::verifier();
+
+        if (
+            $_SESSION['utilisateur']['role'] !== 'admin'
+            &&
+            $_SESSION['utilisateur']['role'] !== 'employe'
+        ) {
+
+            header('Location: /vite-gourmand/public/');
+            exit;
+        }
+    }
+
     public function afficherCreation()
     {
         AuthMiddleware::verifier();
@@ -83,18 +97,25 @@ class CommandeController
 
     public function adminCommandes()
     {
-        AdminMiddleware::verifier();
+        $this->verifierAccesEmployeOuAdmin();
+
+        $client = $_GET['client'] ?? '';
+
+        $statut = $_GET['statut'] ?? '';
 
         $commande = new Commande();
 
-        $commandes = $commande->recupererToutesLesCommandes();
+       $commandes = $commande->recupererToutesLesCommandes(
+    $client,
+    $statut
+);
 
         require '../app/views/commandes/admin.php';
     }
 
     public function modifierStatut()
     {
-        AdminMiddleware::verifier();
+        $this->verifierAccesEmployeOuAdmin();
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -110,3 +131,4 @@ class CommandeController
         }
     }
 }
+?>

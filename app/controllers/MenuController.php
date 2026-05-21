@@ -1,16 +1,36 @@
 <?php
 
 require_once __DIR__ . '/../models/Menu.php';
+require_once __DIR__ . '/../middleware/AuthMiddleware.php';
 
 class MenuController
 {
+    private function verifierAccesEmployeOuAdmin()
+    {
+        AuthMiddleware::verifier();
+
+        if (
+            $_SESSION['utilisateur']['role'] !== 'admin'
+            &&
+            $_SESSION['utilisateur']['role'] !== 'employe'
+        ) {
+
+            header('Location: /vite-gourmand/public/');
+            exit;
+        }
+    }
+
     public function afficherCreation()
     {
+        $this->verifierAccesEmployeOuAdmin();
+
         require '../app/views/menus/creation.php';
     }
 
     public function creer()
     {
+        $this->verifierAccesEmployeOuAdmin();
+
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $titre = htmlspecialchars($_POST['titre']);
@@ -43,6 +63,8 @@ class MenuController
 
     public function afficherModification()
     {
+        $this->verifierAccesEmployeOuAdmin();
+
         $menuModel = new Menu();
 
         $menu = $menuModel->recupererMenuParId($_GET['id']);
@@ -52,6 +74,8 @@ class MenuController
 
     public function modifier()
     {
+        $this->verifierAccesEmployeOuAdmin();
+
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $menu = new Menu();
@@ -71,6 +95,8 @@ class MenuController
 
     public function supprimer()
     {
+        $this->verifierAccesEmployeOuAdmin();
+
         if (isset($_GET['id'])) {
 
             $menu = new Menu();

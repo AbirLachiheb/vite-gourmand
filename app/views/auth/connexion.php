@@ -1,13 +1,79 @@
-<h1>Connexion</h1>
+<?php
+$title = 'Connexion';
 
-<form method="POST" action="/vite-gourmand/public/connexion">
+ob_start();
+?>
 
-    <input type="email" name="email" placeholder="Email" required>
-    <br><br>
+<div class="row justify-content-center">
 
-    <input type="password" name="mot_de_passe" placeholder="Mot de passe" required>
-    <br><br>
+    <div class="col-md-6">
 
-    <button type="submit">Se connecter</button>
+        <div class="card">
 
-</form>
+            <div class="card-body p-4">
+
+                <h1 class="text-center mb-4">
+                    Connexion
+                </h1>
+
+                <form method="POST"
+                      action="/vite-gourmand/public/connexion">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Email
+                        </label>
+
+                        <input type="email"
+                               name="email"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Mot de passe
+                        </label>
+
+                        <input type="password"
+                               name="mot_de_passe"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+
+                        Se connecter
+
+                    </button>
+
+                </form>
+
+                <div class="text-center mt-3">
+
+                    <a href="/vite-gourmand/public/mot-de-passe-oublie">
+
+                        Mot de passe oublié ?
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<?php
+$content = ob_get_clean();
+
+require_once '../app/views/layouts/layout.php';
+?>

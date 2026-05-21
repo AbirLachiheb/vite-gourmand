@@ -1,39 +1,130 @@
-<h1>Modifier un menu</h1>
+<?php
+$title = 'Modifier un menu';
 
-<form method="POST" action="/vite-gourmand/public/menus/modification">
+ob_start();
+?>
 
-    <input type="hidden" name="id" value="<?= $menu['id']; ?>">
+<div class="row justify-content-center">
 
-    <input
-        type="text"
-        name="titre"
-        value="<?= $menu['titre']; ?>"
-        required
-    >
-    <br><br>
+    <div class="col-md-8">
 
-    <textarea name="description"><?= $menu['description']; ?></textarea>
-    <br><br>
+        <div class="card shadow-sm">
 
-    <input
-        type="number"
-        step="0.01"
-        name="prix"
-        value="<?= $menu['prix']; ?>"
-        required
-    >
-    <br><br>
+            <div class="card-body p-4">
 
-    <input
-        type="number"
-        name="nombre_personnes_minimum"
-        value="<?= $menu['nombre_personnes_minimum']; ?>"
-        required
-    >
-    <br><br>
+                <h1 class="mb-4">
+                    Modifier un menu ✏️
+                </h1>
 
-    <button type="submit">
-        Modifier le menu
-    </button>
+                <form
+                    method="POST"
+                    action="/vite-gourmand/public/menus/modification"
+                >
 
-</form>
+                    <input
+                        type="hidden"
+                        name="id"
+                        value="<?= $menu['id']; ?>"
+                    >
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Nom du menu
+                        </label>
+
+                        <input
+                            type="text"
+                            name="titre"
+                            class="form-control"
+                            value="<?= htmlspecialchars($menu['titre']); ?>"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Description
+                        </label>
+
+                        <textarea
+                            name="description"
+                            class="form-control"
+                            rows="4"
+                            required
+                        ><?= htmlspecialchars($menu['description']); ?></textarea>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Prix (€)
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.01"
+                            name="prix"
+                            class="form-control"
+                            value="<?= htmlspecialchars($menu['prix']); ?>"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Nombre minimum de personnes
+                        </label>
+
+                        <input
+                            type="number"
+                            name="nombre_personnes_minimum"
+                            class="form-control"
+                            value="<?= htmlspecialchars($menu['nombre_personnes_minimum']); ?>"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="d-flex gap-2">
+
+                        <button
+                            type="submit"
+                            class="btn btn-dark"
+                        >
+
+                            Enregistrer les modifications
+
+                        </button>
+
+                        <a
+                            href="/vite-gourmand/public/menus"
+                            class="btn btn-outline-secondary"
+                        >
+
+                            Annuler
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<?php
+$content = ob_get_clean();
+
+require_once '../app/views/layouts/layout.php';
+?>

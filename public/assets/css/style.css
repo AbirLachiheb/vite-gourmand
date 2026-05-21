@@ -1,0 +1,62 @@
+body {
+    background-color: #F8F9FA;
+    font-family: Arial, sans-serif;
+    color: #212529;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background-color: #2C3E50;
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #FFFFFF ;
+}
+
+.nav-link {
+    color: #FFFFFF;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: #E67E22;
+}
+
+/* TITRES */
+
+h1, h2, h3 {
+    font-weight: bold;
+    color: #2C3E50;
+}
+
+/* BOUTONS */
+
+.btn-primary {
+    background-color: #D35400;
+    border-color: #D35400;
+    border-radius: 8px;
+}
+
+.btn-primary:hover {
+    background-color: #B84300;
+    border-color: #B84300;
+}
+
+/* CARDS */
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* TABLEAUX */
+
+.table {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
