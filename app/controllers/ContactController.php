@@ -4,7 +4,7 @@ class ContactController
 {
     public function index()
     {
-        require '../app/views/contact/contact.php';
+        require '../app/views/contact.php';
     }
 
     public function envoyer()
